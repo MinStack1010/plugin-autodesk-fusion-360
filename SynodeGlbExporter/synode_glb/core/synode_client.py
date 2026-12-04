@@ -212,7 +212,10 @@ class SynodeClient:
             response = exchange_code(flow.web_url, flow.client_id, flow.redirect_uri, result.code, flow.code_verifier,
                                      timeout=REQUEST_TIMEOUT_SECONDS)
         except HttpError as exc:
-            if exc.code in ("invalid_grant", "invalid_request", "unauthorized_client"):
+            if exc.code == "unauthorized_client":
+                raise AuthError("This Synode server ({}) does not recognise the plugin client '{}'. The Synode web app "
+                                "must be deployed with this client registered.".format(flow.web_url, flow.client_id))
+            if exc.code in ("invalid_grant", "invalid_request"):
                 raise AuthError("The Synode login could not be completed: {} Try again.".format(exc.description))
             raise self._translate(exc)
         session = self._session_from(response, {"created_at": time.time()})
