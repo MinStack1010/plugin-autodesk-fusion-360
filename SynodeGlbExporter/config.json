@@ -6,7 +6,7 @@
   "default_file_name": "fusion-export.glb",
   "mesh_quality": "high",
   "up_axis": "auto",
-  "synode_web_url": "http://localhost:3000",
+  "synode_web_url": "https://synode-plugin-test-dot-synode-rc.nn.r.appspot.com",
   "synode_client_id": "synode-fusion360",
   "synode_locale": "en",
   "auth_timeout_seconds": 300

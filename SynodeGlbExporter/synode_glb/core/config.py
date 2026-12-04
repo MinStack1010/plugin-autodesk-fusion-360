@@ -30,7 +30,8 @@ class ExportConfig:
     mesh_quality: str = "high"
     up_axis: str = "auto"
     # Synode Projects (web app that hosts the login page, the plugin API and the Asset Library).
-    synode_web_url: str = "http://localhost:3000"
+    # Production default, same as the SolidWorks and Inventor add-ins (override in config.json for development).
+    synode_web_url: str = "https://synode-plugin-test-dot-synode-rc.nn.r.appspot.com"
     synode_client_id: str = "synode-fusion360"
     synode_locale: str = "en"
     auth_timeout_seconds: float = 300.0
